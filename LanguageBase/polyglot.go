@@ -100,14 +100,14 @@ func init() {
 			//Pronouns[val].Description = "они (М/М+Ж)"
 			Pronouns[val].Translations[English] = "they"
 			Pronouns[val].Translations[Russian] = "они"
-			Pronouns[val].Translations[Francais] = "ils"
+			Pronouns[val].Translations[Francais] = val
 			Pronouns[val].Translations[Chinese] = "TĀ MEN"
 
 		case "elles":
 			//Pronouns[val].Description = "они (женщины)"
 			Pronouns[val].Translations[English] = "they"
 			Pronouns[val].Translations[Russian] = "они"
-			Pronouns[val].Translations[Francais] = "ils"
+			Pronouns[val].Translations[Francais] = val
 			Pronouns[val].Translations[Chinese] = "TĀ MEN"
 		}
 	}
