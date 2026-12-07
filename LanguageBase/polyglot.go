@@ -13,7 +13,7 @@ const (
 )
 
 type ITranslation interface {
-	GetTranslation(language string) string
+	GetTranslation(word *Word, language string) string
 }
 
 type Word struct {
@@ -21,17 +21,41 @@ type Word struct {
 	Translations map[string]string
 }
 
-func GetTranslation(word Word, language string) string {
+func GetTranslation(word *Word, language string) string {
 	return word.Translations[language]
 }
 
 // Местоимение, отвечающее на вопрос "Кто?"
 type IPronounWho interface {
-	Who(language string) string
+	Who(word *Word, language string) string
+}
+
+// Местоимение, отвечающее на вопрос "Кого?"
+type IPronounWhom interface {
+	Whom(word *Word, language string) string
+}
+
+// Местоимение, отвечающее на вопрос "Кому?"
+type IPronounToWhom interface {
+	ToWhom(word *Word, language string) string
+}
+
+// Местоимение, отвечающее на вопрос "Кем?"
+type IPronounByWhom interface {
+	ByWhom(word *Word, language string) string
+}
+
+// Местоимение, отвечающее на вопрос "О ком?"
+type IPronounAboutWhom interface {
+	AboutWhom(word *Word, language string) string
 }
 
 type PronounWho struct {
 	Word
+}
+
+func Who(word *Word, language string) string {
+	return GetTranslation(word, language)
 }
 
 var Pronouns map[string]PronounWho
